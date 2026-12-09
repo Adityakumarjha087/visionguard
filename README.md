@@ -118,6 +118,20 @@ restarting the capture.
 
 ## Screenshots
 
+### Hosted demo (light and dark theme)
+
+Captured from the live deployment. The header button switches between the white/green light theme
+and the black dark theme; the first visit follows the OS setting.
+
+| Light | Dark |
+|---|---|
+| ![Dashboard, light theme](docs/screenshots/theme-dashboard-light.png) | ![Dashboard, dark theme](docs/screenshots/theme-dashboard-dark.png) |
+| ![Analytics, light theme](docs/screenshots/theme-analytics-light.png) | ![Sign-in page, light theme](docs/screenshots/theme-login-light.png) |
+
+<p align="center"><img src="docs/screenshots/theme-mobile-dashboard.png" alt="Dashboard on a 390px wide phone" width="300"></p>
+
+### Full stack (Docker Compose)
+
 All screens below show the synthetic demo scenes running live in `docker compose`. Regenerate them
 with `node scripts/screenshots.mjs`.
 
