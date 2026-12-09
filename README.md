@@ -54,6 +54,9 @@ integration, edge-case, component and Playwright e2e tests.
 
 ## Architecture
 
+A walkthrough of the services, request/data flow, data model, tests, deployment and environment
+variables is in [WORKFLOW.md](WORKFLOW.md).
+
 ```mermaid
 flowchart LR
   subgraph Browser
