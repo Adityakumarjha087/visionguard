@@ -1,5 +1,7 @@
 # VisionGuard — Real-Time Computer Vision Monitoring Dashboard
 
+**Live demo: [visionguard-zeta.vercel.app](https://visionguard-zeta.vercel.app)** · [API docs](https://visionguard-api-8yaf.onrender.com/api/docs) · [How it works](WORKFLOW.md)
+
 Connect cameras (RTSP, webcam or uploaded video), detect and track people, vehicles and PPE,
 draw zones and rules on the video frame, and get live alerts with a face-blurred snapshot, a
 short event clip and an AI-written incident description, all on one web dashboard.
