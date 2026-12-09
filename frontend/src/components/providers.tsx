@@ -1,5 +1,5 @@
 "use client";
-import { ThemeProvider } from "next-themes";
+import { ThemeProvider, useTheme } from "next-themes";
 import { Toaster } from "sonner";
 import { AuthProvider } from "./auth/auth-provider";
 import { RealtimeProvider } from "./realtime-provider";
@@ -10,7 +10,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
       <AuthProvider>
         <RealtimeProvider>{children}</RealtimeProvider>
       </AuthProvider>
-      <Toaster richColors closeButton position="top-right" />
+      <ThemedToaster />
     </ThemeProvider>
   );
+}
+
+function ThemedToaster() {
+  const { resolvedTheme } = useTheme();
+  return <Toaster richColors closeButton position="top-right" theme={resolvedTheme === "dark" ? "dark" : "light"} />;
 }
