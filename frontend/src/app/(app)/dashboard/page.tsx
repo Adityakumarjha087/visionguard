@@ -53,8 +53,8 @@ export default function DashboardPage() {
         <CardGridSkeleton count={5} className="xl:grid-cols-5" />
       )}
 
-      <div className="grid gap-6 xl:grid-cols-[1fr_380px]">
-        <section aria-labelledby="cams-heading" className="space-y-3">
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,1fr)_380px]">
+        <section aria-labelledby="cams-heading" className="min-w-0 space-y-3">
           <div className="flex items-center justify-between">
             <h2 id="cams-heading" className="text-lg font-semibold">
               Cameras
@@ -66,13 +66,13 @@ export default function DashboardPage() {
           {cameras.error ? (
             <ErrorState error={cameras.error} onRetry={cameras.reload} />
           ) : cameras.loading && !cameras.data ? (
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {Array.from({ length: 4 }, (_, i) => (
                 <Skeleton key={i} className="aspect-video rounded-xl" />
               ))}
             </div>
           ) : cameras.data?.length ? (
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               {cameras.data.map((c) => (
                 <CameraTile key={c.id} camera={c} />
               ))}

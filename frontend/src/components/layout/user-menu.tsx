@@ -25,7 +25,9 @@ export function UserMenu() {
             {user.name?.[0] ?? user.email[0]}
           </span>
           <span className="hidden max-w-32 truncate text-sm md:inline">{user.name || user.email}</span>
-          <RoleBadge role={user.role} />
+          <span className="hidden sm:inline-flex">
+            <RoleBadge role={user.role} />
+          </span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-56">

@@ -48,7 +48,7 @@ export function IncidentFiltersBar({
   const active = !!(value.q || value.camera_id || value.severity || value.status || value.rule_type || value.from || value.to);
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="search" aria-label="Incident filters">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 [&>*]:min-w-0" role="search" aria-label="Incident filters">
       <div className="relative sm:col-span-2">
         <Label htmlFor="f-q" className="sr-only">
           Search incidents
@@ -115,7 +115,7 @@ export function IncidentFiltersBar({
         <Input id="f-from" type="datetime-local" value={isoToLocal(value.from)} onChange={(e) => set({ from: localToIso(e.target.value) })} title="From" />
       </div>
       <div className="flex gap-2">
-        <div className="flex-1">
+        <div className="min-w-0 flex-1">
           <Label htmlFor="f-to" className="sr-only">
             To
           </Label>
