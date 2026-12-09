@@ -6,12 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { errorMessage } from "@/lib/api";
 
-export const DEMO_ACCOUNTS = [
-  { role: "admin", email: "admin@visionguard.dev", password: "admin12345" },
-  { role: "operator", email: "operator@visionguard.dev", password: "operator12345" },
-  { role: "viewer", email: "viewer@visionguard.dev", password: "viewer12345" },
-] as const;
-
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function validateCredentials(email: string, password: string, minPassword = 1): Record<string, string> {
@@ -81,28 +75,6 @@ export function LoginForm({ onSubmit }: { onSubmit: (email: string, password: st
           Sign in
         </Button>
       </form>
-      <div className="rounded-lg border bg-muted/40 p-3 text-xs">
-        <p className="mb-2 font-medium text-foreground">Demo accounts (click to fill)</p>
-        <ul className="grid gap-1">
-          {DEMO_ACCOUNTS.map((a) => (
-            <li key={a.email}>
-              <button
-                type="button"
-                className="flex w-full cursor-pointer justify-between gap-2 rounded px-2 py-1 text-left font-mono text-muted-foreground hover:bg-accent hover:text-foreground"
-                onClick={() => {
-                  setEmail(a.email);
-                  setPassword(a.password);
-                  setErrors({});
-                }}
-                aria-label={`Use ${a.role} demo account`}
-              >
-                <span>{a.email}</span>
-                <span>{a.password}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
     </div>
   );
 }

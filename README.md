@@ -16,10 +16,21 @@ short event clip and an AI-written incident description, all on one web dashboar
 | **App** | [visionguard-zeta.vercel.app](https://visionguard-zeta.vercel.app) |
 | **API docs** | [visionguard-api-8yaf.onrender.com/api/docs](https://visionguard-api-8yaf.onrender.com/api/docs) |
 | **Health** | [visionguard-api-8yaf.onrender.com/healthz](https://visionguard-api-8yaf.onrender.com/healthz) |
-| **Demo login** | `admin@visionguard.dev` / `admin12345` (also `operator@…` / `operator12345`) |
+| **Demo login** | see [Demo account](#demo-account) |
 
 > Hosted on free tiers (Vercel + Render + Neon Postgres). The backend sleeps after 15 minutes idle, so the
 > first request can take about a minute — open the health link first. Demo limits: YOLO inference replaced by the in-process simulator; Prometheus/Grafana not deployed.
+
+### Demo account
+
+The login page does not show credentials. Use one of the seeded accounts (they work on the live demo
+and on a local `docker compose` stack):
+
+| Role | Email | Password |
+|---|---|---|
+| Admin (manage users, models, cameras) | `admin@visionguard.dev` | `admin12345` |
+| Operator (cameras, zones, rules, incidents) | `operator@visionguard.dev` | `operator12345` |
+| Viewer (read-only) | `viewer@visionguard.dev` | `viewer12345` |
 
 ## Features
 
@@ -155,8 +166,7 @@ docker compose up -d --build --wait
 | Grafana | http://localhost:20921 (dashboard *VisionGuard – System Overview*) |
 | TimescaleDB / Redis | `localhost:20910` / `localhost:20911` |
 
-Demo accounts (seeded): `admin@visionguard.dev` / `admin12345`, `operator@visionguard.dev` /
-`operator12345`, `viewer@visionguard.dev` / `viewer12345`.
+Demo accounts (seeded): see [Demo account](#demo-account).
 
 **Real YOLO models.** Weights are never committed. Download and export them with:
 

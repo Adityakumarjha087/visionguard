@@ -36,13 +36,10 @@ describe("LoginForm", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("Invalid email or password");
   });
 
-  it("fills a demo account from the hint", async () => {
-    const onSubmit = vi.fn().mockResolvedValue(undefined);
-    render(<LoginForm onSubmit={onSubmit} />);
-    expect(screen.getByText("admin@visionguard.dev")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Use viewer demo account" }));
-    await userEvent.click(screen.getByRole("button", { name: "Sign in" }));
-    expect(onSubmit).toHaveBeenCalledWith("viewer@visionguard.dev", "viewer12345");
+  it("does not display demo credentials", () => {
+    render(<LoginForm onSubmit={vi.fn()} />);
+    expect(screen.queryByText(/@visionguard\.dev/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/12345/)).not.toBeInTheDocument();
   });
 
   it("enforces a minimum password length for registration", () => {
